@@ -1,8 +1,10 @@
 # FerroviaX IoT
 
-ESP32 firmware for [FerroviaX](https://github.com/matheusbohrer/FerroviaX-Project), a railway management project built by a student team at SESI/SENAI in Brazil. Four boards, three stations and one train, talk to each other over Wi-Fi through an MQTT broker (HiveMQ).
+ESP32 firmware for [FerroviaX](https://github.com/matheusbohrer/FerroviaX-Project), a railway management project built by a student team at SESI/SENAI in Brazil. Four boards, three stations and one train, send and receive messages over Wi-Fi through an MQTT broker (HiveMQ).
 
 **C++ · ESP32 · Arduino · MQTT · TLS**
+
+[Matheus Bohrer](https://github.com/matheusbohrer) programmed two of the four boards: [Station 1](S1/S1.ino) and [the train](trem/trem.ino).
 
 ```mermaid
 flowchart LR
@@ -34,7 +36,7 @@ Topics follow one pattern: `FerroviaX/<board>/<signal>`, for example `FerroviaX/
 
 This was a school prototype, last worked on in December 2025. What is still open:
 
-- `S1` has working code to read distance and light, but the main loop does not publish those readings yet.
+- `S1` has working code to read distance and light, but the main loop does not publish those readings yet. Its temperature sensor (DHT11) is not read yet either.
 - `S3` is a draft: some pin names are not declared, so it does not compile yet.
 - `S2` connects without TLS. The boards that do use TLS skip the certificate check, which is fine for a classroom and not for production.
 - The web app does not read these topics yet.

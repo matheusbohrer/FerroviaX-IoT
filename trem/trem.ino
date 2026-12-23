@@ -29,7 +29,7 @@ void setup() {
   mqttClient.setServer(BROKER_URL, BROKER_PORT);
   String userID = "trem";
   userID += String(random(0xffff), HEX);
-  while (mqttClient.connect(userID.c_str()) == 0) {
+  while (mqttClient.connect(userID.c_str(), BROKER_USER_ID, BROKER_USER_PASS) == 0) {
     Serial.print(".");
     delay(200);
   }
