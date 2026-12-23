@@ -1,0 +1,2 @@
+# Wi-Fi and broker passwords live in env.h. Never commit it.
+env.h
